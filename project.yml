@@ -9,6 +9,9 @@ settings:
     CODE_SIGN_IDENTITY: "-"
     CODE_SIGN_STYLE: Manual
     ENABLE_HARDENED_RUNTIME: YES
+    # The version and build number for every target. Change them here only.
+    MARKETING_VERSION: "1.1"
+    CURRENT_PROJECT_VERSION: "2"
 targets:
   MistfallSaver:
     type: bundle
@@ -31,8 +34,6 @@ targets:
         GENERATE_INFOPLIST_FILE: YES
         INFOPLIST_KEY_NSHumanReadableCopyright: "Mistfall by Secret Weapon Design. SecretWeaponLabs.com"
         INFOPLIST_KEY_NSPrincipalClass: MistfallView
-        MARKETING_VERSION: "1.1"
-        CURRENT_PROJECT_VERSION: "2"
         INSTALL_PATH: "$(HOME)/Library/Screen Savers"
   Mistfall:
     type: application
@@ -51,8 +52,6 @@ targets:
         INFOPLIST_KEY_NSHumanReadableCopyright: "Mistfall by Secret Weapon Design. SecretWeaponLabs.com"
         INFOPLIST_KEY_LSApplicationCategoryType: public.app-category.entertainment
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
-        MARKETING_VERSION: "1.1"
-        CURRENT_PROJECT_VERSION: "2"
   # The Mac App Store version: the same app, sandboxed, without the bundled screen saver
   # (an App Store app cannot add one to System Settings; it uses Start When Idle instead).
   MistfallStore:
@@ -74,8 +73,6 @@ targets:
         INFOPLIST_KEY_LSApplicationCategoryType: public.app-category.entertainment
         INFOPLIST_KEY_ITSAppUsesNonExemptEncryption: NO
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
-        MARKETING_VERSION: "1.1"
-        CURRENT_PROJECT_VERSION: "2"
 schemes:
   Mistfall:
     build:

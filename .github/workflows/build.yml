@@ -1,0 +1,57 @@
+name: Build
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Build app and screen saver
+    runs-on: macos-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Show tool versions
+        run: |
+          sw_vers
+          xcodebuild -version
+
+      - name: Install XcodeGen
+        run: brew install xcodegen
+
+      # The project is always generated from project.yml here, so this checks the
+      # definition itself and not the committed Mistfall.xcodeproj.
+      - name: Generate the Xcode project
+        run: xcodegen generate
+
+      - name: Build Mistfall (app with the screen saver inside)
+        run: |
+          if ! xcodebuild -scheme Mistfall -configuration Release \
+               -derivedDataPath build/Mistfall CODE_SIGNING_ALLOWED=NO build > build-mistfall.log 2>&1; then
+            grep -E "error:" build-mistfall.log || true
+            tail -40 build-mistfall.log
+            exit 1
+          fi
+          grep -E "BUILD SUCCEEDED" build-mistfall.log
+          test -d build/Mistfall/Build/Products/Release/Mistfall.app
+          test -d build/Mistfall/Build/Products/Release/Mistfall.saver
+
+      - name: Build MistfallStore (Mac App Store app)
+        run: |
+          if ! xcodebuild -scheme MistfallStore -configuration Release \
+               -derivedDataPath build/MistfallStore CODE_SIGNING_ALLOWED=NO build > build-store.log 2>&1; then
+            grep -E "error:" build-store.log || true
+            tail -40 build-store.log
+            exit 1
+          fi
+          grep -E "BUILD SUCCEEDED" build-store.log
+          test -d build/MistfallStore/Build/Products/Release/Mistfall.app
